@@ -1,0 +1,79 @@
+---
+const upper = 'M2 10 C13 -9 24 -22 47 -32 C83 -49 121 -60 158 -59 C158 -45 148 -28 135 -13 C124 0 116 17 99 29 C75 46 50 46 33 35 C22 29 12 20 2 17Z';
+const lower = 'M3 16 C24 14 48 15 68 26 C84 33 105 36 107 42 C107 58 85 72 66 75 C47 79 28 69 19 57 C10 43 6 32 3 16Z';
+const veins = [
+  'M5 14 Q39 -11 147 -54', 'M6 15 Q51 -3 150 -42', 'M9 17 Q58 12 137 -19',
+  'M11 19 Q60 27 124 -1', 'M12 21 Q55 38 108 19', 'M19 25 Q55 46 92 32',
+  'M8 21 Q49 29 102 45', 'M9 23 Q46 43 96 56', 'M12 28 Q42 54 81 66',
+  'M14 36 Q35 62 62 71',
+];
+const bands = [
+  'M54 -36 Q67 -25 68 -9 T84 22 Q86 30 91 39',
+  'M63 -39 Q76 -27 78 -12 T95 18 Q99 25 102 31',
+  'M106 -54 Q104 -33 118 -22 Q124 -17 129 -10',
+  'M114 -56 Q113 -37 124 -28 Q130 -21 137 -19',
+  'M27 28 Q31 45 51 49 Q69 51 84 64',
+  'M36 26 Q40 39 57 43 Q76 45 94 58',
+];
+let seed = 57;
+const random = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
+const ink = Array.from({length: 850}, () => {
+  const x = random() * 160, y = random() * 138 - 61;
+  const r = .2 + random() * .68;
+  return `M${x.toFixed(1)} ${y.toFixed(1)}h${r.toFixed(2)}`;
+}).join('');
+---
+<button class="moth" type="button" aria-label="Open the moth’s wings" aria-pressed="false">
+  <svg viewBox="-174 -79 348 175" aria-hidden="true">
+    <defs>
+      <radialGradient id="moth-wash" cx="0" cy=".65" r="1">
+        <stop offset="0" stop-color="#536047" stop-opacity=".49" />
+        <stop offset=".57" stop-color="#7e896d" stop-opacity=".19" />
+        <stop offset="1" stop-color="#7e896d" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="moth-wing-clip"><path d={upper} /><path d={lower} /></clipPath>
+      <g id="moth-wing">
+        <path d={lower} fill="#e1e2d3" stroke="#4b5543" stroke-width="1.15" />
+        <path d={upper} fill="#e5e6d8" stroke="#4b5543" stroke-width="1.15" />
+        <g clip-path="url(#moth-wing-clip)">
+          <rect x="0" y="-62" width="162" height="143" fill="url(#moth-wash)" />
+          <path d={ink} fill="none" stroke="#42513d" stroke-width="1.15" stroke-linecap="round" opacity=".47" />
+          <path d={bands.join(' ')} fill="none" stroke="#4d5948" stroke-width="3.6" opacity=".24" />
+          <path d={bands.join(' ')} fill="none" stroke="#4d5948" stroke-width=".7" stroke-dasharray="1 2.1" opacity=".56" />
+          <path d={veins.join(' ')} fill="none" stroke="#435140" stroke-width=".67" opacity=".66" />
+          <path d="M70 3 Q83 -5 95 -8 Q96 -4 89 0 Q81 4 70 3Z M78 42 Q84 43 88 48 Q84 51 79 48 Q76 46 78 42Z" fill="#556346" opacity=".64" />
+          <path d="M75 2 Q84 -2 91 -5 M80 45l4 2" stroke="#f3f2e6" stroke-width=".75" fill="none" />
+          <path d={upper + ' ' + lower} fill="none" stroke="#53604c" stroke-width="6" stroke-dasharray=".35 1.45" opacity=".57" />
+        </g>
+      </g>
+    </defs>
+    <g class="wings">
+      <use href="#moth-wing" />
+      <use href="#moth-wing" transform="scale(-1 1)" />
+    </g>
+    <g fill="none" stroke="#394735" stroke-width="1.15" stroke-linecap="round">
+      <path d="M-2 0 Q-9 -14 -19 -22 Q-24 -27 -30 -29 M2 0 Q9 -14 19 -22 Q24 -27 30 -29" />
+      <path d="M-20 -23l-3 -5m1 7 -6 -3m50 1 3 -5m-1 7 6 -3" stroke-width=".65"/>
+      <path d="M-4 9q-10-5-14-4 M4 9q10-5 14-4 M-5 21q-10 6-16 4 M5 21q10 6 16 4" />
+    </g>
+    <path d="M0 -3C-8 -3 -11 6 -8 18C-6 25 -7 31 -5 38Q-3 53 0 55Q5 51 6 39C8 30 7 24 9 17C12 6 8 -3 0 -3Z" fill="#46523e" />
+    <path d="M-5 29q5 2 10 0m-10 5q5 2 10 0m-9 5q4 2 8 0m-7 5q3 2 6 0" fill="none" stroke="#b1b69f" stroke-width=".8" />
+    <path d="M-4 7q4 -3 8 0m-8 4q4 -3 8 0m-8 4q4 -3 8 0" fill="none" stroke="#bbc2a8" stroke-width=".7" opacity=".73" />
+  </svg>
+</button>
+<script>
+  document.querySelector<HTMLButtonElement>('button.moth')?.addEventListener('click', (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    const open = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(open));
+  });
+</script>
+<style>
+  .moth { width: min(100%, 265px); justify-self: end; border: 0; background: none; padding: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .moth svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .wings { transform-box: view-box; transform-origin: center; transform: scaleX(.72) rotate(-5deg); transition: transform .55s cubic-bezier(.19,.78,.31,1.16); }
+  .moth[aria-pressed='true'] .wings { transform: scaleX(1) rotate(0); }
+  @media (hover: hover) { .moth:hover .wings { transform: scaleX(1) rotate(0); } }
+  @media (prefers-reduced-motion: reduce) { .wings { transition: none; } }
+  @media (max-width: 640px) { .moth { width: 175px; justify-self: center; } }
+</style>

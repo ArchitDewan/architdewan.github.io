@@ -1,0 +1,35 @@
+---
+import '../styles/portfolio.css';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const email = 'mailto:architdewan2006@gmail.com';
+const canonical = new URL(Astro.url.pathname, 'https://portfolio.architdewan.dev').toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f7f3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body id="home">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="shell masthead">
+      <a href="/" class="mark" aria-label="Archit Dewan home">ad<span>.</span></a>
+      <nav aria-label="Primary navigation"><a href="/#projects">Work</a><a href="/#open-source">Open source</a><a href="#contact">Contact</a></nav>
+    </header>
+    <slot />
+    <footer class="shell foot" id="contact">
+      <span>© {new Date().getFullYear()} Archit Dewan</span>
+      <a href={email}>Get in touch <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
