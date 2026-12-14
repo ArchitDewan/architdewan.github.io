@@ -19,7 +19,7 @@ const primaryHref = data.liveUrl ?? data.repoUrl;
     <div class="project-tags">{data.stack.slice(0, 5).map((item) => <span class="tag">{item}</span>)}</div>
     <div class="project-links mono">
       <a href={data.repoUrl} target="_blank" rel="noreferrer">repository <span>↗</span></a>
-      {data.liveUrl && <a href={data.liveUrl} target="_blank" rel="noreferrer">live demo <span>↗</span></a>}
+      {data.liveUrl && <a href={data.liveUrl} target="_blank" rel="noreferrer">{data.liveLabel ?? 'live demo'} <span>↗</span></a>}
     </div>
   </div>
 </article>

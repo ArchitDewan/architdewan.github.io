@@ -1,11 +1,18 @@
 ---
 interface Props {
-  variant: 'incident-timeline' | 'api-monitor' | 'pr-review' | 'classifier-console' | 'surgical-training';
+  variant: 'incident-timeline' | 'api-monitor' | 'pr-review' | 'classifier-console' | 'surgical-training' | 'dracula-release';
 }
 const { variant } = Astro.props;
 ---
 
 <div class="system-visual" aria-hidden="true">
+  {variant === 'dracula-release' && (
+    <div class="review-layout">
+      <div class="visual-toolbar"><span>Dracula / release pipeline</span></div>
+      <div class="flow"><span>Compile .NET</span><i>→</i><span>Export assets</span><i>→</i><span>Package ZIP</span></div>
+      <div class="comment"><b>Versioned release</b><span>Installable archive · SHA-256 checksum</span></div>
+    </div>
+  )}
   {variant === 'surgical-training' && (<div class="review-layout"><div class="visual-toolbar"><span>Surge Prep / session pipeline</span></div><div class="flow"><span>Webcam</span><i>→</i><span>OpenCV</span><i>→</i><span>Unity</span></div><div class="comment"><b>Movement + pressure</b><span>Tool-pose tracking · ESP32 force sensing</span></div><div class="flow"><span>Telemetry</span><i>→</i><span>Replay</span><i>→</i><span>Scoring</span></div></div>)}
   {variant === 'incident-timeline' && (
     <div class="incident-layout">

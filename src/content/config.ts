@@ -13,11 +13,12 @@ const projectsCollection = defineCollection({
     outcome: z.string().min(20).max(220),
     repoUrl: z.string().url(),
     liveUrl: z.string().url().optional(),
+    liveLabel: z.string().min(1).optional(),
     featured: z.boolean().default(false),
     homePinned: z.boolean().default(false),
     date: z.coerce.date(),
     coverImage: z.string().optional(),
-    visualVariant: z.enum(['incident-timeline', 'api-monitor', 'pr-review', 'classifier-console', 'surgical-training'])
+    visualVariant: z.enum(['incident-timeline', 'api-monitor', 'pr-review', 'classifier-console', 'surgical-training', 'dracula-release'])
   })
 });
 
